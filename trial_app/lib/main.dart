@@ -77,10 +77,15 @@
 //   }
 // }
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'second.dart'; // make sure this exists
 import 'fourth.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:audioplayers/audioplayers.dart';
 
+
+AudioPlayer myplayer = AudioPlayer();
 void main() {
   runApp(MyApp());
 }
@@ -161,6 +166,40 @@ class _AdditionAppState extends State<AdditionApp> {
               },
               child: Text("Go to Custom List Screen"),
             ),
+            ElevatedButton(onPressed: (){
+              Fluttertoast.showToast(
+                    msg: "This is Center Short Toast",
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.CENTER,
+                    timeInSecForIosWeb: 1,
+                    backgroundColor: Colors.red,
+                    textColor: Colors.white,
+                    fontSize: 16.0
+              );
+            }, 
+            child: Text("Show toast")
+            ),
+            ListTile(
+              title: Text("Die With a smile"),
+              onTap: () async {
+                  await myplayer.play(AssetSource("assets/music/Die With A Smile.mp3"));
+                  Fluttertoast.showToast(
+                      msg: "Playing: Die With a smile",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.CENTER,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: Colors.red,
+                      textColor: Colors.white,
+                      fontSize: 16.0
+                  );
+              },
+              leading: CircleAvatar(
+                backgroundImage: AssetImage("assets/images/c++.png"),
+              ),
+              subtitle: Text("Song by Lady Gaga and Bruno Mars"),
+              trailing: Icon(Icons.music_note, color: Colors.pinkAccent, size: 30,),
+            )
+            
           ],
         ),
       ),
